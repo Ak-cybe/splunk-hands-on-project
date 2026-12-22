@@ -1,10 +1,10 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,19,24,30&height=200&section=header&text=Splunk%20SIEM%20-%20SOC%20Analyst%20Lab&fontSize=36&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=SSH%20%7C%20Web%20%7C%20DNS%20%7C%20FTP%20%7C%20SMTP%20%7C%20DHCP%20%7C%20Tunnel%20%7C%20AWS%20GuardDuty&descSize=16&descAlignY=55&descColor=00F5FF" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,19,24,30&height=200&section=header&text=Splunk%20SIEM%20-%20SOC%20Analyst%20Lab&fontSize=36&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=SSH%20%7C%20Web%20%7C%20DNS%20%7C%20FTP%20%7C%20SMTP%20%7C%20DHCP%20%7C%20Tunnel%20%7C%20AWS%20GuardDuty%20%7C%20Windows%20%7C%20Firewall&descSize=14&descAlignY=55&descColor=00F5FF" width="100%" />
 
 <div align="center">
 
 <img src="https://media.giphy.com/media/077i6AULCXc0FKTj9s/giphy.gif" width="100" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=00F5FF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=120&lines=%F0%9F%9B%A1%EF%B8%8F+Splunk+SIEM+%E2%80%94+SOC+Analyst+Lab;8+Dashboards+%7C+Threat+Detection+%7C+Cloud+Security" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&duration=3000&pause=1000&color=00F5FF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=120&lines=%F0%9F%9B%A1%EF%B8%8F+Splunk+SIEM+%E2%80%94+SOC+Analyst+Lab;10+Dashboards+%7C+Threat+Detection+%7C+Cloud+Security" alt="Typing SVG" />
 
 <img src="https://media.giphy.com/media/SWoSkN6DxTszqIKEqv/giphy.gif" alt="Coder GIF" width="400">
 
@@ -21,15 +21,18 @@
 ![DHCP](https://img.shields.io/badge/DHCP-Rogue_Device-AB47BC?style=for-the-badge)
 ![Tunnel](https://img.shields.io/badge/Tunnel-Covert_Channel-FFA726?style=for-the-badge)
 ![AWS](https://img.shields.io/badge/AWS-GuardDuty-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-Event_Log-168CE0?style=for-the-badge)
+![Firewall](https://img.shields.io/badge/Firewall-Log_Analysis-FF8C32?style=for-the-badge)
+![Alerts](https://img.shields.io/badge/Scheduled_Alerts-5-CE4052?style=for-the-badge)
 ![SPL](https://img.shields.io/badge/SPL-Queries-orange?style=for-the-badge)
 
-**A comprehensive SIEM lab portfolio with 8 Splunk dashboards covering SSH, Web Traffic, DNS, FTP, SMTP, DHCP, Tunnel, and AWS GuardDuty cloud threat analysis — built with SPL queries, importable XML, and geo-location threat intelligence.**
+**A comprehensive SIEM lab portfolio with 10 Splunk dashboards and 5 scheduled alerts covering SSH, Web Traffic, DNS, FTP, SMTP, DHCP, Tunnel, AWS GuardDuty, Windows Security, and firewall traffic — built with SPL queries, importable XML, and geo-location threat intelligence.**
 
 <br/>
 
-<img src="https://img.shields.io/badge/📊_Total_Events-8,701-00F5FF?style=for-the-badge" />
-<img src="https://img.shields.io/badge/🖥️_Dashboards-8-FF6B6B?style=for-the-badge" />
-<img src="https://img.shields.io/badge/📝_Lab_Guides-8-66BB6A?style=for-the-badge" />
+<img src="https://img.shields.io/badge/📊_Total_Events-17,700-00F5FF?style=for-the-badge" />
+<img src="https://img.shields.io/badge/🖥️_Dashboards-10-FF6B6B?style=for-the-badge" />
+<img src="https://img.shields.io/badge/📝_Lab_Guides-11-66BB6A?style=for-the-badge" />
 <img src="https://img.shields.io/badge/☁️_Cloud-AWS_GuardDuty-FF9900?style=for-the-badge" />
 
 </div>
@@ -38,11 +41,11 @@
 
 ## <img src="https://media.giphy.com/media/VgCDAzcKvsR6OM0uWg/giphy.gif" width="30"> What This Project Covers
 
-This repository contains **8 complete Splunk SIEM dashboards** built from scratch — each with a step-by-step lab guide, SPL queries, importable XML, and real log data.
+This repository contains **10 Splunk SIEM dashboards**, each with a step-by-step lab guide, SPL queries, importable XML and sample data. The [alert lab](AUTOMATED_ALERT_RULES.md) connects Windows logons to firewall decisions.
 
 | # | Dashboard | Events | Key Skills | Guide |
 |---|-----------|--------|-----------|-------|
-| 1 | 🛡️ **SSH Log Analysis** | 1,201 SSH events | Brute-force detection, failed login analysis, geo-location mapping | [`SSH_LOG_ANALYSIS.md`](SSH_LOG_ANALYSIS.md) |
+| 1 | 🛡️ **SSH Log Analysis** | 1,200 SSH events | Brute-force detection, failed login analysis, geo-location mapping | [`SSH_LOG_ANALYSIS.md`](SSH_LOG_ANALYSIS.md) |
 | 2 | 🌐 **Web Traffic Analysis** | 2,000 Apache events | HTTP status analysis, URI pattern detection, IP attribution | [`WEB_TRAFFIC_DASHBOARD.md`](WEB_TRAFFIC_DASHBOARD.md) |
 | 3 | 🌐 **DNS Log Analysis** | 1,500 DNS events | DGA detection, NXDOMAIN analysis, suspicious domain hunting | [`DNS_LOG_ANALYSIS.md`](DNS_LOG_ANALYSIS.md) |
 | 4 | 📁 **FTP Log Analysis** | 1,200 FTP events | File transfer monitoring, anonymous access detection, command analysis | [`FTP_LOG_ANALYSIS.md`](FTP_LOG_ANALYSIS.md) |
@@ -50,6 +53,10 @@ This repository contains **8 complete Splunk SIEM dashboards** built from scratc
 | 6 | 🖧 **DHCP Log Analysis** | 800 DHCP events | Rogue device detection, IP lease monitoring, asset discovery | [`DHCP_LOG_ANALYSIS.md`](DHCP_LOG_ANALYSIS.md) |
 | 7 | 🔒 **Tunnel Log Analysis** | 1,000 tunnel events | Covert channel detection, protocol analysis, persistent backdoor hunting | [`TUNNEL_LOG_ANALYSIS.md`](TUNNEL_LOG_ANALYSIS.md) |
 | 8 | ☁️ **AWS GuardDuty** | 1,000 findings | Cloud threat detection, MITRE ATT&CK mapping, S3→Splunk pipeline | [`AWS_GUARDDUTY_ANALYSIS.md`](AWS_GUARDDUTY_ANALYSIS.md) |
+| 9 | 🪟 **Windows Event Log** | 3,000 events | Failed logons, account lockouts, local group changes | [`WINDOWS_EVENT_LOG_ANALYSIS.md`](WINDOWS_EVENT_LOG_ANALYSIS.md) |
+| 10 | 🔥 **Firewall Log Analysis** | 5,000 events | Policy decisions, denied ports, VPN sessions | [`FIREWALL_LOG_ANALYSIS.md`](FIREWALL_LOG_ANALYSIS.md) |
+
+> 🚨 **Automated Alert Rules** — [Five saved searches](alerts/savedsearches.conf) · [Setup and validation guide](AUTOMATED_ALERT_RULES.md)
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -117,6 +124,28 @@ This repository contains **8 complete Splunk SIEM dashboards** built from scratc
 
 > **Panels:** Total Findings · High/Medium/Low Severity · Finding Types · MITRE ATT&CK Tactics · Affected EC2 Instances · Compromised IAM Users · High Severity Detail Table · Threat Source Map
 
+---
+
+### 🪟 Windows Event Log Dashboard
+
+![Windows Dashboard](screenshots/windows-dashboard.png)
+
+> **Panels:** Total Events · Successful Logons · Failed Logons · Lockouts · Event IDs · Top Accounts · Repeated Failures · Administrator Changes · VPN Country Map
+
+---
+
+### 🔥 Firewall Log Analysis Dashboard
+
+![Firewall Dashboard](screenshots/firewall-dashboard.png)
+
+> **Panels:** Total Events · Allowed Sessions · Denied Sessions · Denied Source IPs · Policy Distribution · Denied Ports · Top Sources · Port Activity · WAN Country Map
+
+*Both new previews are offline renderings of synthetic records. The maps use simulated country labels and [Natural Earth](https://www.naturalearthdata.com/) boundaries.*
+
+### 🚨 Automated Alert Rules
+
+Investigate **10.24.60.102** at **13:20 UTC on 14 October 2026**. Follow 14 failed logons through a successful RDP session and a local Administrators group change. The [walkthrough](AUTOMATED_ALERT_RULES.md) includes expected results for all five rules.
+
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
 ## <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="25"> Skills Demonstrated
@@ -127,8 +156,9 @@ This repository contains **8 complete Splunk SIEM dashboards** built from scratc
 | **SPL Queries** | `stats count`, `dc()`, `top`, `where`, `table`, `iplocation`, `geom`, `sort`, field filtering |
 | **Threat Detection** | Brute-force identification, DGA/C2 detection, phishing triage, rogue device hunting, covert channel analysis |
 | **Cloud Security** | AWS GuardDuty, S3→SQS→Splunk pipeline, IAM credential compromise response, MITRE ATT&CK Cloud mapping |
-| **Log Analysis** | SSH, Apache, DNS, FTP, SMTP, DHCP, Tunnel, GuardDuty logs (JSON) — 8 source types |
+| **Log Analysis** | SSH, Apache, DNS, FTP, SMTP, DHCP, Tunnel, GuardDuty, Windows and firewall logs (JSON) |
 | **Geo-Intelligence** | IP-to-country resolution, choropleth mapping, geo-blocking recommendations |
+| **Alerting** | Scheduled searches, five-minute thresholds, Windows and firewall correlation |
 | **SOC Workflow** | Alert triage mindset, threat hunting queries, incident response playbooks, analyst tips embedded throughout |
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -142,11 +172,13 @@ This repository contains **8 complete Splunk SIEM dashboards** built from scratc
 3. Follow the task-by-task instructions to build each panel manually
 4. Learn SPL by doing ✅
 
+For an offline check, run `python tests/verify_lab.py` from the project root with Python 3.9+. This checks the fixtures, XML, guide queries and alert expectations without running Splunk.
+
 ### Option 2 — One-Click XML Import
 
 1. Open Splunk → **Dashboards** → **Create New Dashboard**
 2. Click **Edit** → **Source** (top-left)
-3. Paste the XML from any of the 8 dashboard files in `xml/`:
+3. Paste the XML from any of the 10 dashboard files in `xml/`:
    - [`xml/ssh_dashboard.xml`](xml/ssh_dashboard.xml) — SSH Dashboard
    - [`xml/web_traffic_dashboard.xml`](xml/web_traffic_dashboard.xml) — Web Traffic Dashboard
    - [`xml/dns_dashboard.xml`](xml/dns_dashboard.xml) — DNS Dashboard
@@ -155,7 +187,13 @@ This repository contains **8 complete Splunk SIEM dashboards** built from scratc
    - [`xml/dhcp_dashboard.xml`](xml/dhcp_dashboard.xml) — DHCP Dashboard
    - [`xml/tunnel_dashboard.xml`](xml/tunnel_dashboard.xml) — Tunnel Dashboard
    - [`xml/guardduty_dashboard.xml`](xml/guardduty_dashboard.xml) — AWS GuardDuty Dashboard
+   - [`xml/windows_dashboard.xml`](xml/windows_dashboard.xml) — Windows Event Log Dashboard
+   - [`xml/firewall_dashboard.xml`](xml/firewall_dashboard.xml) — Firewall Log Analysis Dashboard
 4. Click **Save** → Done 🚀
+
+### Option 3 — Run the Windows and Firewall Alert Lab
+
+Upload [Windows](data/windows_logs.json) and [firewall](data/firewall_logs.json) logs once with index `main`, sourcetype `_json` and timestamp field `ts`. Choose **All time** for the historical sample. [Validate the rules](AUTOMATED_ALERT_RULES.md) before scheduling them in a lab instance.
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -173,6 +211,13 @@ splunk-soc-project/
 ├── 📄 DHCP_LOG_ANALYSIS.md               ← DHCP Dashboard guide
 ├── 📄 TUNNEL_LOG_ANALYSIS.md             ← Tunnel Dashboard guide
 ├── 📄 AWS_GUARDDUTY_ANALYSIS.md          ← AWS GuardDuty Cloud guide
+├── 📄 WINDOWS_EVENT_LOG_ANALYSIS.md      ← Windows Dashboard guide
+├── 📄 FIREWALL_LOG_ANALYSIS.md           ← Firewall Dashboard guide
+├── 📄 AUTOMATED_ALERT_RULES.md           ← Alert lab guide
+├── 📁 alerts/
+│   └── ⚙️ savedsearches.conf             ← 5 scheduled alerts
+├── 📁 tests/
+│   └── verify_lab.py                      ← Offline checks
 │
 ├── 📁 screenshots/
 │   ├── 🖼️ dashboard-complete.png         ← SSH dashboard screenshot
@@ -182,17 +227,21 @@ splunk-soc-project/
 │   ├── 🖼️ smtp-dashboard.png             ← SMTP screenshot
 │   ├── 🖼️ dhcp-dashboard.png             ← DHCP screenshot
 │   ├── 🖼️ tunnel-dashboard.png           ← Tunnel screenshot
-│   └── 🖼️ guardduty-dashboard.png        ← GuardDuty screenshot
+│   ├── 🖼️ guardduty-dashboard.png        ← GuardDuty screenshot
+│   ├── 🖼️ windows-dashboard.png          ← Windows preview
+│   └── 🖼️ firewall-dashboard.png         ← Firewall preview
 │
 ├── 📁 data/
-│   ├── 📊 ssh_logs_new.json              ← 1,201 SSH authentication events
+│   ├── 📊 ssh_logs_new.json              ← 1,200 SSH authentication events
 │   ├── 📊 apache_logs.json               ← 2,000 Apache web traffic events
 │   ├── 📊 dns_logs.json                  ← 1,500 DNS query events
 │   ├── 📊 ftp_logs.json                  ← 1,200 FTP transfer events
 │   ├── 📊 smtp_logs.json                 ← 1,000 SMTP email events
 │   ├── 📊 dhcp_logs.json                 ← 800 DHCP lease events
 │   ├── 📊 tunnel_logs.json               ← 1,000 tunnel traffic events
-│   └── 📊 guardduty_findings.json        ← 1,000 AWS GuardDuty findings
+│   ├── 📊 guardduty_findings.json        ← 1,000 AWS GuardDuty findings
+│   ├── 📊 windows_logs.json              ← 3,000 Windows events
+│   └── 📊 firewall_logs.json             ← 5,000 firewall sessions
 │
 └── 📁 xml/
     ├── 📝 ssh_dashboard.xml              ← Importable Splunk XML (SSH)
@@ -202,7 +251,9 @@ splunk-soc-project/
     ├── 📝 smtp_dashboard.xml             ← Importable Splunk XML (SMTP)
     ├── 📝 dhcp_dashboard.xml             ← Importable Splunk XML (DHCP)
     ├── 📝 tunnel_dashboard.xml           ← Importable Splunk XML (Tunnel)
-    └── 📝 guardduty_dashboard.xml        ← Importable Splunk XML (GuardDuty)
+    ├── 📝 guardduty_dashboard.xml        ← Importable Splunk XML (GuardDuty)
+    ├── 📝 windows_dashboard.xml          ← Importable Splunk XML (Windows)
+    └── 📝 firewall_dashboard.xml         ← Importable Splunk XML (Firewall)
 ```
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -219,7 +270,7 @@ splunk-soc-project/
 
 ## <img src="https://media.giphy.com/media/l46Cy1rHbQ92uuLXa/giphy.gif" width="30"> Data Sources Overview
 
-### SSH Logs (`ssh_logs_new.json`) — 1,201 events
+### SSH Logs (`ssh_logs_new.json`) — 1,200 events
 
 | Field | Example | Purpose |
 |-------|---------|---------|
@@ -293,6 +344,22 @@ splunk-soc-project/
 | `sourceIP` | `91.234.56.78` | Threat actor source IP |
 | `sourceCountry` | `Russia` | Geo-location of threat |
 
+### Windows Security (`windows_logs.json`) — 3,000 events
+
+| Field | Example | Purpose |
+|-------|---------|---------|
+| `EventID` | 4624, 4625, 4740, 4732 | Logon, failure, lockout or local group addition |
+| `Computer`, `TargetUserName` | RDS01.corp.example, r.sen | System and target account or group |
+| `TargetLogonId`, `SubjectLogonId` | Hexadecimal identifier | Connect a logon to an action on the same system |
+
+### Firewall (`firewall_logs.json`) — 5,000 events
+
+| Field | Example | Purpose |
+|-------|---------|---------|
+| `action`, `rule` | allow, Remote-Staff | Policy decision and matching rule |
+| `src_zone`, `dest_port` | VPN, 3389 | Session origin and requested service |
+| `src_ip`, `src_port`, `dest_ip` | 10.24.60.102 → 10.24.2.32 | Match the Windows client address, IpPort and server |
+
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
 ## <img src="https://media.giphy.com/media/j2pOGeGYKe2xCCKwfi/giphy.gif" width="30"> Roadmap
@@ -305,12 +372,12 @@ splunk-soc-project/
 - [x] DHCP Log Analysis Dashboard + Guide
 - [x] Tunnel Log Analysis Dashboard + Guide
 - [x] AWS GuardDuty Cloud Threat Dashboard + Guide
-- [x] Standalone XML files for all 8 dashboards
-- [x] Real log data with attack patterns (8,701 total events)
-- [x] Dashboard screenshots
-- [ ] Windows Event Log Dashboard
-- [ ] Firewall Log Analysis Dashboard
-- [ ] Automated Alert Rules (saved searches)
+- [x] Standalone XML files for all 10 dashboards
+- [x] Sample datasets with investigation scenarios (17,700 total events)
+- [x] Dashboard screenshots and data previews
+- [x] Windows Event Log Dashboard
+- [x] Firewall Log Analysis Dashboard
+- [x] Automated Alert Rules (saved searches)
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -403,13 +470,13 @@ We welcome contributions! Read the full guide: **[`CONTRIBUTING.md`](CONTRIBUTIN
 │                    MITRE ATT&CK Coverage                       │
 ├──────────────────┬──────────────────┬───────────────────────────┤
 │ 🔍 Reconnaissance│ 🚪 Initial Access│ 🔑 Credential Access      │
-│   DNS, Tunnel    │  SSH, GuardDuty  │  SSH, FTP, IAM            │
+│   DNS, Firewall  │  SSH, GuardDuty  │  SSH, Windows             │
 ├──────────────────┼──────────────────┼───────────────────────────┤
 │ 📤 Exfiltration  │ 💣 Impact        │ 🕵️ Command & Control       │
 │  FTP, S3, SMTP   │  GuardDuty       │  DNS, Tunnel              │
 ├──────────────────┼──────────────────┼───────────────────────────┤
 │ 🔄 Persistence   │ ⬆️ Priv Escalation│ 🛡️ Defense Evasion       │
-│  DHCP, IAM       │  GuardDuty       │  Tunnel, GuardDuty        │
+│  DHCP, IAM       │  Windows, AWS    │  Tunnel, GuardDuty        │
 └──────────────────┴──────────────────┴───────────────────────────┘
 ```
 
@@ -421,7 +488,7 @@ We welcome contributions! Read the full guide: **[`CONTRIBUTING.md`](CONTRIBUTIN
 
 <img src="https://media.giphy.com/media/LnQjpWaON8nhr21vNW/giphy.gif" width="60" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=4000&pause=1000&color=00F5FF&center=true&vCenter=true&repeat=true&width=500&lines=Built+with+%E2%9D%A4%EF%B8%8F+by+Amresh+Kumar;SOC+Analyst+Portfolio+%7C+August+2026;8+Dashboards+%7C+8%2C701+Events+%7C+Cloud+%2B+On-Prem" alt="Footer" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=4000&pause=1000&color=00F5FF&center=true&vCenter=true&repeat=true&width=500&lines=Built+with+%E2%9D%A4%EF%B8%8F+by+Amresh+Kumar;SOC+Analyst+Portfolio+%7C+August+2026;10+Dashboards+%7C+17%2C700+Events+%7C+Cloud+%2B+On-Prem" alt="Footer" />
 
 ![Views](https://komarev.com/ghpvc/?username=amresh-splunk-soc&label=Profile+Views&color=00f5ff&style=flat-square)
 ![Stars](https://img.shields.io/github/stars/Ak-cybe/splunk-hands-on-project?style=flat-square&color=00F5FF)

@@ -562,7 +562,7 @@ splunk-soc-project/
 │   ├── dashboard-complete.png             ← SSH dashboard screenshot
 │   └── web-traffic-dashboard.png          ← Web Traffic dashboard screenshot
 ├── data/
-│   ├── ssh_logs_new.json                  ← SSH log data (1,201 events)
+│   ├── ssh_logs_new.json                  ← SSH log data (1,200 events)
 │   └── apache_logs.json                   ← Apache web traffic data (2,000 events)
 └── xml/
     ├── ssh_dashboard.xml                  ← SSH dashboard XML

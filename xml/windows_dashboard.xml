@@ -1,0 +1,178 @@
+<form version="1.1" theme="dark">
+  <label>Windows Event Log Dashboard</label>
+  <description>SOC Analyst Dashboard — Windows Security | Logons | Lockouts | Local Administrators • Synthetic lab data</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="time" token="time_range">
+      <label>Time Range</label>
+      <default>
+        <earliest>0</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+
+  <!-- Row 1 -->
+  <row>
+    <panel>
+      <title>Total Security Events</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json"
+| stats count AS "Total Security Events"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xe68a09","0xe68a09"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Successful Logons</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4624
+| stats count AS "Successful Logons"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x1765ad","0x1765ad"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Failed Logons</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+| stats count AS "Failed Logons"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x007b72","0x007b72"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Account Lockouts</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4740
+| stats count AS "Account Lockouts"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xc33232","0xc33232"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+  </row>
+
+  <!-- Row 2 -->
+  <row>
+    <panel>
+      <title>Security Events by ID</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json"
+| stats count by EventID
+| sort - count</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xED9419,0x1873BD,0x00A492,0xB077BE,0x90BC5A]</option>
+        <option name="charting.legend.placement">right</option>
+        <option name="height">260</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Top Accounts by Failed Logons</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+| stats count by TargetUserName
+| sort 8 - count TargetUserName</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.seriesColors">[0xED9419,0x1873BD,0x00A492,0xB077BE,0x90BC5A]</option>
+        <option name="charting.legend.placement">none</option>
+        <option name="height">260</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- Row 3 -->
+  <row>
+    <panel>
+      <title>Repeated Failures • 8+ in 5 Minutes</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+| bin _time span=5m
+| stats count AS failures by _time src_ip TargetUserName Computer
+| where failures&gt;=8
+| sort - failures</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">8</option>
+        <option name="wrap">true</option>
+        <option name="rowNumbers">false</option>
+      </table>
+    </panel>
+    <panel>
+      <title>Local Administrators • New Members</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4732 TargetSid="S-1-5-32-544"
+| table _time Computer SubjectUserName MemberName TargetUserName EventRecordID
+| sort - _time</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">8</option>
+        <option name="wrap">true</option>
+        <option name="rowNumbers">false</option>
+      </table>
+    </panel>
+  </row>
+
+  <!-- Row 4 -->
+  <row>
+    <panel>
+      <title>Failed Remote Logons by VPN Country</title>
+      <map>
+        <search>
+          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625 src_country!="Internal"
+| stats count by src_country
+| geom geo_countries featureIdField="src_country"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="mapping.type">choropleth</option>
+        <option name="mapping.choroplethLayer.colorMode">sequential</option>
+        <option name="mapping.choroplethLayer.minimumColor">0x61452a</option>
+        <option name="mapping.choroplethLayer.maximumColor">0xff9c16</option>
+        <option name="height">360</option>
+      </map>
+    </panel>
+  </row>
+</form>

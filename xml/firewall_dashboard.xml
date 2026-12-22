@@ -1,0 +1,178 @@
+<form version="1.1" theme="dark">
+  <label>Firewall Log Analysis Dashboard</label>
+  <description>SOC Analyst Dashboard — Network Security | Policy Decisions | Port Activity • Synthetic lab data</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="time" token="time_range">
+      <label>Time Range</label>
+      <default>
+        <earliest>0</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+
+  <!-- Row 1 -->
+  <row>
+    <panel>
+      <title>Total Firewall Events</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json"
+| stats count AS "Total Firewall Events"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xe68a09","0xe68a09"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Allowed Sessions</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=allow
+| stats count AS "Allowed Sessions"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x1765ad","0x1765ad"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Denied Sessions</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+| stats count AS "Denied Sessions"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x007b72","0x007b72"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Denied Source IPs</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+| stats dc(src_ip) AS "Denied Source IPs"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xc33232","0xc33232"]</option>
+        <option name="useThousandSeparators">1</option>
+        <option name="height">105</option>
+      </single>
+    </panel>
+  </row>
+
+  <!-- Row 2 -->
+  <row>
+    <panel>
+      <title>Traffic by Policy</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json"
+| stats count by rule
+| sort - count</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xED9419,0x1873BD,0x00A492,0xB077BE,0x90BC5A]</option>
+        <option name="charting.legend.placement">right</option>
+        <option name="height">260</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Top Denied Destination Ports</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+| stats count by dest_port
+| sort 8 - count dest_port</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.seriesColors">[0xED9419,0x1873BD,0x00A492,0xB077BE,0x90BC5A]</option>
+        <option name="charting.legend.placement">none</option>
+        <option name="height">260</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- Row 3 -->
+  <row>
+    <panel>
+      <title>Denied Sources • Top 8</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+| stats count AS denies dc(dest_ip) AS targets dc(dest_port) AS ports by src_ip
+| sort 8 - denies src_ip</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">8</option>
+        <option name="wrap">true</option>
+        <option name="rowNumbers">false</option>
+      </table>
+    </panel>
+    <panel>
+      <title>WAN Sources • 10+ Denied Ports in 5 Minutes</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny src_zone=WAN
+| bin _time span=5m
+| stats dc(dest_port) AS ports count AS denies by _time src_ip dest_ip
+| where ports&gt;=10
+| sort - ports</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">8</option>
+        <option name="wrap">true</option>
+        <option name="rowNumbers">false</option>
+      </table>
+    </panel>
+  </row>
+
+  <!-- Row 4 -->
+  <row>
+    <panel>
+      <title>Denied WAN Sessions by Source Country</title>
+      <map>
+        <search>
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny src_zone=WAN
+| stats count by src_country
+| geom geo_countries featureIdField="src_country"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="mapping.type">choropleth</option>
+        <option name="mapping.choroplethLayer.colorMode">sequential</option>
+        <option name="mapping.choroplethLayer.minimumColor">0x61452a</option>
+        <option name="mapping.choroplethLayer.maximumColor">0xff9c16</option>
+        <option name="height">360</option>
+      </map>
+    </panel>
+  </row>
+</form>
