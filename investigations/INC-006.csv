@@ -1,0 +1,4 @@
+utc,feed,record,activity,user,asset
+2026-10-14T19:00:10.000Z,cloudtrail,CLOUDTRAIL-09295,ConsoleLogin,ops.audit,AWS-PROD
+2026-10-14T19:00:41.000Z,cloudtrail,CLOUDTRAIL-09296,CreateAccessKey,ops.audit,AWS-PROD
+2026-10-14T19:02:21.000Z,cloudtrail,CLOUDTRAIL-09305,StopLogging,ops.audit,AWS-PROD

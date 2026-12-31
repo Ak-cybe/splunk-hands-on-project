@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/dns_dashboard.xml) with **All time**. The original preview illustrates the earlier release. Review TXT queries and failed .top lookups. Compare these with expected validation records.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,19,24,30&height=180&section=header&text=DNS%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=DNS%20%7C%20DGA%20%7C%20NXDOMAIN%20%7C%20C2&descSize=14&descAlignY=55&descColor=4FC3F7" width="100%" />
 
 <div align="center">
@@ -64,7 +66,7 @@
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **DNS Log Analysis Dashboard**
 3. Select **Classic Dashboard** (Simple XML)
-4. Choose **Absolute** layout
+4. Use the Classic row layout.
 5. Click **Create**
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -84,7 +86,7 @@
 | 3 | Click the **✏️ pencil icon** on the newly added time picker |
 | 4 | Set **Label** → `Time Range` |
 | 5 | Set **Token** → `time_range` |
-| 6 | *(Optional)* Set a **Default** value — e.g. `Last 24 hours` |
+| 6 | *(Optional)* Set a **Default** value — e.g. `All time` |
 | 7 | Click **Apply** |
 
 #### 2. Add Submit Button
@@ -102,7 +104,7 @@
 <input type="time" token="time_range">
   <label>Time Range</label>
   <default>
-    <earliest>-24h@h</earliest>
+    <earliest>0</earliest>
     <latest>now</latest>
   </default>
 </input>
@@ -202,12 +204,12 @@ Counts queries returning `NXDOMAIN` (Non-Existent Domain). High NXDOMAIN counts 
 **SPL Query:**
 
 ```spl
-source="dns_logs.json" host="DNSServer" sourcetype="_json" classification="Suspicious"
+source="dns_logs.json" host="DNSServer" sourcetype="_json" (qtype_name=TXT OR (rcode_name=NXDOMAIN query="*.top"))
 | stats count AS "Suspicious Queries"
 ```
 
 **What this does:**  
-Counts DNS queries classified as suspicious — these include queries to known malicious domains (C2 servers, phishing sites, DGA domains, data exfiltration endpoints).
+Review TXT queries and failed .top lookups. Compare these with expected validation records.
 
 > ⚠️ **Note:** In a production SOC, you'd integrate threat intelligence feeds (VirusTotal, DomainTools, PassiveDNS) to classify domains in real-time.
 
@@ -300,7 +302,7 @@ Shows the distribution of DNS query types (A, AAAA, MX, TXT, CNAME, etc.). Norma
 **SPL Query:**
 
 ```spl
-source="dns_logs.json" host="DNSServer" sourcetype="_json" classification="Suspicious"
+source="dns_logs.json" host="DNSServer" sourcetype="_json" (qtype_name=TXT OR (rcode_name=NXDOMAIN query="*.top"))
 | stats count by id.orig_h, query
 | sort -count
 ```
@@ -309,7 +311,7 @@ source="dns_logs.json" host="DNSServer" sourcetype="_json" classification="Suspi
 
 | Line | Command | Purpose |
 |------|---------|---------|
-| 1 | `source=... classification="Suspicious"` | Filter to suspicious-classified DNS queries only |
+| 1 | `source=... (qtype_name=TXT OR (rcode_name=NXDOMAIN query="*.top"))` | Review TXT queries and failed .top lookups. Compare these with expected validation records. |
 | 2 | `\| stats count by id.orig_h, query` | Group by source IP and queried domain, count occurrences |
 | 3 | `\| sort -count` | Sort by count descending — most frequent suspicious lookups first |
 

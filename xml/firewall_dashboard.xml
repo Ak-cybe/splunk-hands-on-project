@@ -9,6 +9,10 @@
         <latest>now</latest>
       </default>
     </input>
+    <input type="text" token="focus">
+      <label>Source IP</label>
+      <default>*</default>
+    </input>
   </fieldset>
 
   <!-- Row 1 -->
@@ -17,7 +21,7 @@
       <title>Total Firewall Events</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json"
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$
 | stats count AS "Total Firewall Events"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -34,7 +38,7 @@
       <title>Allowed Sessions</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=allow
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=allow
 | stats count AS "Allowed Sessions"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -51,7 +55,7 @@
       <title>Denied Sessions</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny
 | stats count AS "Denied Sessions"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -68,7 +72,7 @@
       <title>Denied Source IPs</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny
 | stats dc(src_ip) AS "Denied Source IPs"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -89,7 +93,7 @@
       <title>Traffic by Policy</title>
       <chart>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json"
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$
 | stats count by rule
 | sort - count</query>
           <earliest>$time_range.earliest$</earliest>
@@ -105,7 +109,7 @@
       <title>Top Denied Destination Ports</title>
       <chart>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny
 | stats count by dest_port
 | sort 8 - count dest_port</query>
           <earliest>$time_range.earliest$</earliest>
@@ -125,7 +129,7 @@
       <title>Denied Sources • Top 8</title>
       <table>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny
 | stats count AS denies dc(dest_ip) AS targets dc(dest_port) AS ports by src_ip
 | sort 8 - denies src_ip</query>
           <earliest>$time_range.earliest$</earliest>
@@ -140,7 +144,7 @@
       <title>WAN Sources • 10+ Denied Ports in 5 Minutes</title>
       <table>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny src_zone=WAN
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny src_zone=WAN
 | bin _time span=5m
 | stats dc(dest_port) AS ports count AS denies by _time src_ip dest_ip
 | where ports&gt;=10
@@ -161,7 +165,7 @@
       <title>Denied WAN Sessions by Source Country</title>
       <map>
         <search>
-          <query>index=main sourcetype="_json" source="*firewall_logs.json" action=deny src_zone=WAN
+          <query>index=main sourcetype="_json" source="*firewall_logs.json" src_ip=$focus|s$ action=deny src_zone=WAN
 | stats count by src_country
 | geom geo_countries featureIdField="src_country"</query>
           <earliest>$time_range.earliest$</earliest>

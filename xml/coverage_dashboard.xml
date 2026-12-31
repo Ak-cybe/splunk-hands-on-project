@@ -1,0 +1,118 @@
+<form version="1.1" theme="dark">
+  <label>MITRE ATT&amp;CK Coverage</label>
+  <description>SOC Analyst Lab 2.0 — Static catalog of 27 analytics. Time range does not filter lookup rows.</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="text" token="feed"><label>Sensor</label><default>*</default></input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Mapped rules</title>
+      <single>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats count AS total</query>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xe68a09","0xe68a09"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Techniques</title>
+      <single>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats dc(technique) AS total</query>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x1765ad","0x1765ad"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Sensors</title>
+      <single>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats dc(sensor) AS total</query>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x007b72","0x007b72"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Severity 5</title>
+      <single>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats count(eval(severity=5)) AS total</query>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xc33232","0xc33232"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Rules by severity</title>
+      <chart>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats count by severity
+| sort - count severity</query>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">right</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Most mapped techniques</title>
+      <chart>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| stats count by technique
+| sort 8 - count technique</query>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Detection inventory</title>
+      <table>
+        <search>
+          <query>| inputlookup soc_coverage.csv
+| search sensor=$feed|s$
+| table rule_id sensor title technique severity
+| sort rule_id</query>
+        </search>
+        <option name="count">10</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+</form>

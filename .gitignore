@@ -21,3 +21,9 @@ generate_*.ps1
 
 # Dropbox conflicts
 *conflicted*
+
+
+# Python cache and local replay output
+__pycache__/
+*.py[cod]
+replay-output/

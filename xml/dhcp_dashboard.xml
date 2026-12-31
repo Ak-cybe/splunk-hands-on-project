@@ -1,4 +1,4 @@
-<form>
+<form version="1.1" theme="dark">
   <label>DHCP Log Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — DHCP IP Assignment Monitoring &amp; Rogue Device Detection</description>
 
@@ -6,7 +6,7 @@
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -51,11 +51,11 @@
     </panel>
 
     <panel>
-      <title>Suspicious Devices</title>
+      <title>Negative Acknowledgements</title>
       <single>
         <search>
-          <query>source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Suspicious"
-| stats count AS "Suspicious Devices"</query>
+          <query>source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" msg_type=NAK
+| stats count AS "Negative Acknowledgements"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -95,10 +95,10 @@
   <!-- ==================== ROW 3: Device Inventory ==================== -->
   <row>
     <panel>
-      <title>Suspicious / Rogue Device Activity</title>
+      <title>DHCP NAK Activity</title>
       <table>
         <search>
-          <query>source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Suspicious"
+          <query>source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" msg_type=NAK
 | table ts, mac_address, hostname, leased_ip, msg_type
 | sort -ts</query>
           <earliest>$time_range.earliest$</earliest>

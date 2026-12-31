@@ -1,0 +1,149 @@
+<form version="1.1" theme="dark">
+  <label>Ransomware Detection</label>
+  <description>SOC Analyst Lab 2.0 — Synthetic activity • select a user to investigate</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="time" token="time_range">
+      <label>Time Range</label>
+      <default><earliest>0</earliest><latest>now</latest></default>
+    </input>
+    <input type="text" token="principal">
+      <label>User</label>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Total events</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$
+| stats count AS events</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xe68a09","0xe68a09"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Locked renames</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$ action=file_rename file_ext=locked
+| stats count AS events</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x1765ad","0x1765ad"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Canary writes</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$ action=canary_write
+| stats count AS events</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x007b72","0x007b72"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Snapshot removals</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$ action=snapshot_removed
+| stats count AS events</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xc33232","0xc33232"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Events by action</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$
+| stats count by action
+| sort - count action</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">right</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Top users by review volume</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$ risk&gt;=8
+| stats count by user
+| sort 8 - count user</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Investigation queue • highest score first</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$ risk&gt;=8
+| sort 0 - risk _time record_id
+| table _time record_id user asset action country risk sensor</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">10</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Activity by simulated country</title>
+      <map>
+        <search>
+          <query>index=main sourcetype="_json" source="*edr_logs.json" sensor=edr user=$principal|s$
+| stats count by country
+| geom geo_countries featureIdField="country"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="mapping.type">choropleth</option>
+        <option name="mapping.choroplethLayer.colorMode">sequential</option>
+        <option name="mapping.choroplethLayer.maximumColor">0xff9c16</option>
+      </map>
+    </panel>
+  </row>
+</form>

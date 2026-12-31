@@ -1,4 +1,4 @@
-<form>
+<form version="1.1" theme="dark">
   <label>Web Traffic Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — Apache Web Traffic Monitoring &amp; Analysis</description>
 
@@ -7,7 +7,7 @@
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -19,7 +19,7 @@
       <title>Total Web Requests</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | stats count AS "Total Web Requests"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -31,7 +31,7 @@
       <title>Successful Responses</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET status=200
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json" status&gt;=200 status&lt;300
 | stats count AS "Successful Responses"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -43,7 +43,7 @@
       <title>Client Errors</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status&gt;=400 AND status&lt;500
 | stats count AS "Client Errors"</query>
           <earliest>$time_range.earliest$</earliest>
@@ -56,7 +56,7 @@
       <title>Server Errors (5xx)</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status&gt;=500
 | stats count AS "Server Errors"</query>
           <earliest>$time_range.earliest$</earliest>
@@ -72,8 +72,8 @@
       <title>Top Requested URIs</title>
       <chart>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS "Hits" by uri</query>
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS "Hits" by uri | sort 10 - Hits</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -82,11 +82,11 @@
     </panel>
 
     <panel>
-      <title>Top Users by IP Address</title>
+      <title>Top Client IP Addresses</title>
       <chart>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS IP by ip</query>
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS Hits by ip | sort 10 - Hits</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -101,7 +101,7 @@
       <title>Web Traffic by Client IP Addresses</title>
       <map>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json" method=GET
 | table ip
 | iplocation ip
 | stats count by Country

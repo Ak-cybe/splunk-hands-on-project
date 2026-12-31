@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/ftp_dashboard.xml) with **All time**. The original preview illustrates the earlier release. Inspect transfer requests over 2 MB. Verify reply codes before counting completed transfers.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=3,10,16,22,28&height=180&section=header&text=FTP%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=FTP%20%7C%20File%20Transfer%20%7C%20Monitoring&descSize=14&descAlignY=55&descColor=66BB6A" width="100%" />
 
 <div align="center">
@@ -64,7 +66,7 @@
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **FTP Log Analysis Dashboard**
 3. Select **Classic Dashboard** (Simple XML)
-4. Choose **Absolute** layout
+4. Use the Classic row layout.
 5. Click **Create**
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -142,11 +144,11 @@ source="ftp_logs.json" host="FTPServer" sourcetype="_json" success="false"
 **SPL Query:**
 
 ```spl
-source="ftp_logs.json" host="FTPServer" sourcetype="_json" classification="Suspicious"
+source="ftp_logs.json" host="FTPServer" sourcetype="_json" (command=RETR OR command=STOR) file_size>2000000
 | stats count AS "Suspicious Activity"
 ```
 
-**What this does:** Counts events involving suspicious file paths (`malware.exe`, `credentials.txt`) or anonymous access — direct indicators of data theft or malware staging.
+**What this does:** Inspect transfer requests over 2 MB. Verify reply codes before counting completed transfers.
 
 ---
 
@@ -215,7 +217,7 @@ source="ftp_logs.json" host="FTPServer" sourcetype="_json"
 **SPL Query:**
 
 ```spl
-source="ftp_logs.json" host="FTPServer" sourcetype="_json" classification="Suspicious"
+source="ftp_logs.json" host="FTPServer" sourcetype="_json" (command=RETR OR command=STOR) file_size>2000000
 | table ts, id.orig_h, user, command, arg, reply_msg
 | sort -ts
 ```

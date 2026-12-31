@@ -26,7 +26,7 @@ Thank you for your interest in contributing to this project! 🎉
    - Step-by-step tasks with SPL queries
    - SOC Analyst Tips in blockquotes
    - Complete XML reference
-4. **Commit** with descriptive messages: `feat: add Windows Event Log dashboard`
+4. **Commit** with descriptive messages: `feat: add a new lab view`
 5. **Push** and open a Pull Request
 
 ## 📋 Style Guide
@@ -34,9 +34,13 @@ Thank you for your interest in contributing to this project! 🎉
 - Use **Markdown** with consistent formatting
 - Include **SPL queries** in fenced code blocks with `spl` language tag
 - Add **SOC Analyst Tips** as blockquotes with 🔍 emoji
-- Every dashboard needs: Single Value stats → Charts → Investigation Table → Geo Map
+- Use Single Value stats → Charts → Investigation Table → Geo Map when location is available
 - Data files should be JSON, placed in `data/`
 - XML dashboards go in `xml/`
+
+## 🧪 Version 2.0 checks
+
+Keep test data synthetic and label previews. After changing XML, CSV or alert configuration, rebuild the .spl with `python scripts/package_app.py`. Run [both offline checks](tests/README.md). Keep live Splunk results separate.
 
 ## ⭐ Other Ways to Help
 

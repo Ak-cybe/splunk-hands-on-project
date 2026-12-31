@@ -1,0 +1,155 @@
+<form version="1.1" theme="dark">
+  <label>SOC Executive Overview</label>
+  <description>SOC Analyst Lab 2.0 — Synthetic activity • select a user to investigate</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="time" token="time_range">
+      <label>Time Range</label>
+      <default><earliest>0</earliest><latest>now</latest></default>
+    </input>
+    <input type="text" token="principal">
+      <label>User</label>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Normalized events</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$
+| stats count AS events</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xe68a09","0xe68a09"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Distinct users</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$
+| stats dc(user) AS users</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x1765ad","0x1765ad"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Reporting assets</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$
+| stats dc(asset) AS assets</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0x007b72","0x007b72"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Risk clusters</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$ risk&gt;=15
+| bin _time span=5m
+| stats sum(risk) AS score dc(sensor) AS feeds values(action) AS evidence by _time user
+| where score&gt;=80 AND feeds&gt;=2
+| stats count AS clusters</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="useColors">1</option>
+        <option name="colorMode">block</option>
+        <option name="rangeValues">[0]</option>
+        <option name="rangeColors">["0xc33232","0xc33232"]</option>
+        <option name="height">105</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Events by sensor</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$
+| stats count by sensor
+| sort - count sensor</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">right</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Top assets by review volume</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$ risk&gt;=8
+| stats count by asset
+| sort 8 - count asset</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.seriesColors">[0xED9419,0x176bb3,0x008779,0xcc3933,0xa278c3,0x8dc563,0x52b8e2,0xedbc83,0x9999de]</option>
+        <option name="charting.legend.placement">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Investigation queue • highest score first</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$ risk&gt;=8
+| sort 0 - risk _time record_id
+| eval indicator=coalesce(link_domain,destination,dest_ip,src_ip)
+| lookup soc_iocs.csv indicator OUTPUT context confidence
+| lookup soc_assets.csv asset OUTPUT owner tier
+| table _time record_id user asset action country risk sensor owner tier context confidence</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="count">10</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Activity by simulated country</title>
+      <map>
+        <search>
+          <query>index=main sourcetype="_json" (source="*sysmon_logs.json" OR source="*ad_logs.json" OR source="*powershell_logs.json" OR source="*vpn_logs.json" OR source="*edr_logs.json" OR source="*m365_logs.json" OR source="*cloudtrail_logs.json" OR source="*suricata_logs.json" OR source="*dlp_logs.json") sensor=* user=$principal|s$
+| stats count by country
+| geom geo_countries featureIdField="country"</query>
+          <earliest>$time_range.earliest$</earliest>
+          <latest>$time_range.latest$</latest>
+        </search>
+        <option name="mapping.type">choropleth</option>
+        <option name="mapping.choroplethLayer.colorMode">sequential</option>
+        <option name="mapping.choroplethLayer.maximumColor">0xff9c16</option>
+      </map>
+    </panel>
+  </row>
+</form>

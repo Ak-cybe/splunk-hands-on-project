@@ -1,4 +1,4 @@
-<form>
+<form version="1.1" theme="dark">
   <label>DNS Log Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — DNS Query Monitoring &amp; Threat Detection</description>
 
@@ -7,7 +7,7 @@
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -55,7 +55,7 @@
       <title>Suspicious Queries</title>
       <single>
         <search>
-          <query>source="dns_logs.json" host="DNSServer" sourcetype="_json" classification="Suspicious"
+          <query>source="dns_logs.json" host="DNSServer" sourcetype="_json" (qtype_name=TXT OR (rcode_name=NXDOMAIN query="*.top"))
 | stats count AS "Suspicious Queries"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -99,7 +99,7 @@
       <title>Suspicious Domain Queries by Source IP</title>
       <table>
         <search>
-          <query>source="dns_logs.json" host="DNSServer" sourcetype="_json" classification="Suspicious"
+          <query>source="dns_logs.json" host="DNSServer" sourcetype="_json" (qtype_name=TXT OR (rcode_name=NXDOMAIN query="*.top"))
 | stats count by id.orig_h, query
 | sort -count</query>
           <earliest>$time_range.earliest$</earliest>

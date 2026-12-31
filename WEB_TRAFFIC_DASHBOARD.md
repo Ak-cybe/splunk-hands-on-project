@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/web_traffic_dashboard.xml) with **All time**. The original preview illustrates the earlier release.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,11,20,25,30&height=180&section=header&text=Web%20Traffic%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Apache%20%7C%20HTTP%20%7C%20Status%20Codes&descSize=14&descAlignY=55&descColor=F7DF1E" width="100%" />
 
 <div align="center">
@@ -14,7 +16,7 @@
 
 > **Project Type:** SOC Analyst Lab — SIEM Dashboard Building  
 > **Platform:** Splunk Enterprise / Splunk Cloud  
-> **Data Source:** `apache_mixed_access_full (1).json`  
+> **Data Source:** `apache_logs.json`<br>
 > **Skill Level:** Beginner → Intermediate
 
 ## 📸 Completed Dashboard
@@ -43,20 +45,20 @@
 | Requirement            | Details                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------ |
 | **Splunk Instance**    | Splunk Enterprise (local) or Splunk Cloud (free trial works)                   |
-| **Data File**          | `apache_mixed_access_full (1).json` → host `webserver`                         |
+| **Data File**          | `apache_logs.json` → host `webserver`                         |
 | **Sourcetype**         | `_json`                                                                         |
 | **Geo Lookup**         | `iplocation` command + built-in `geo_countries` lookup (ships with Splunk)      |
 
 ### Data Ingestion
 
-1. **Upload `apache_mixed_access_full (1).json`**
+1. **Upload `apache_logs.json`**
    - Settings → Add Data → Upload → select the file
    - Set **Host** = `webserver`, **Sourcetype** = `_json`
    - Review & Submit
 
 2. **Verify ingestion:**
    ```spl
-   source="apache_mixed_access_full (1).json" host="webserver" | head 10
+   source="apache_logs.json" host="webserver" | head 10
    ```
 
 ### Create the Dashboard
@@ -64,7 +66,7 @@
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **Web Traffic Analysis Dashboard**
 3. Select **Classic Dashboard** (Simple XML)
-4. Choose **Absolute** layout
+4. Use the Classic row layout.
 5. Click **Create**
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -84,7 +86,7 @@
 | 3 | Click the **✏️ pencil icon** on the newly added time picker |
 | 4 | Set **Label** → `Time Range` |
 | 5 | Set **Token** → `time_range` |
-| 6 | *(Optional)* Set a **Default** value — e.g. `Last 24 hours` |
+| 6 | *(Optional)* Set a **Default** value — e.g. `All time` |
 | 7 | Click **Apply** |
 
 #### 2. Add Submit Button
@@ -102,7 +104,7 @@
 <input type="time" token="time_range">
   <label>Time Range</label>
   <default>
-    <earliest>-24h@h</earliest>
+    <earliest>0</earliest>
     <latest>now</latest>
   </default>
 </input>
@@ -137,7 +139,7 @@
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+source="apache_logs.json" host="webserver" sourcetype="_json"
 | stats count AS "Total Web Requests"
 ```
 
@@ -165,12 +167,12 @@ Counts every event from the Apache access log — the baseline metric showing to
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET status=200
+source="apache_logs.json" host="webserver" sourcetype="_json" status>=200 status<300
 | stats count AS "Successful Responses"
 ```
 
 **What this does:**  
-Filters for HTTP GET requests that returned status `200 OK` — the count of successfully served pages. A sudden drop signals potential availability issues.
+Counts HTTP 2xx responses across all request methods.
 
 ---
 
@@ -193,7 +195,7 @@ Filters for HTTP GET requests that returned status `200 OK` — the count of suc
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status>=400 AND status<500
 | stats count AS "Client Errors"
 ```
@@ -227,7 +229,7 @@ Counts all 4xx HTTP responses (400 Bad Request, 401 Unauthorized, 403 Forbidden,
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status>=500
 | stats count AS "Server Errors"
 ```
@@ -275,8 +277,8 @@ After completing Task 1, your dashboard should show 4 Single Value panels in Row
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS "Hits" by uri
+source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS "Hits" by uri | sort 10 - Hits
 ```
 
 **What this does:**  
@@ -288,27 +290,27 @@ Aggregates HTTP requests by URI path and displays them as a bar chart. Lets you 
 
 ---
 
-### Panel 2.2 — Top Users by IP Address (Bar Chart)
+### Panel 2.2 — Top Client IP Addresses (Bar Chart)
 
 | Setting          | Value                             |
 | ---------------- | --------------------------------- |
 | **Panel Type**   | Bar Chart                         |
 | **Time Picker**  | Shared Time Picker `time_range`   |
-| **Content Title**| Top Users by IP Address           |
+| **Content Title**| Top Client IP Addresses           |
 
 **Steps:**
 
 1. Click **`+ Add Panel`**
 2. Under **New**, choose **Bar Chart**
 3. Set **Time Range** → Use Shared Time Picker (`time_range`)
-4. Set **Content Title** → `Top Users by IP Address`
+4. Set **Content Title** → `Top Client IP Addresses`
 5. Paste the search string below and click **Apply**
 
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS IP by ip
+source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS Hits by ip | sort 10 - Hits
 ```
 
 **What this does:**  
@@ -325,7 +327,7 @@ Ranks client IP addresses by request count. A single IP generating significantly
 
 After completing Task 2, your dashboard should have Row 2 with two side-by-side Bar Charts:
 
-| Top Requested URIs (Bar Chart) | Top Users by IP Address (Bar Chart) |
+| Top Requested URIs (Bar Chart) | Top Client IP Addresses (Bar Chart) |
 |---|---|
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -355,7 +357,7 @@ After completing Task 2, your dashboard should have Row 2 with two side-by-side 
 **SPL Query:**
 
 ```spl
-source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET
+source="apache_logs.json" host="webserver" sourcetype="_json" method=GET
 | table ip
 | iplocation ip
 | stats count by Country
@@ -399,7 +401,7 @@ After completing Task 3, your dashboard should have Row 3 with a full-width Chor
 |-----|--------|--------------------|
 | **Input Bar** | Time Range + Submit | Input controls |
 | **Row 1** | Total Web Requests · Successful Responses · Client Errors · Server Errors | 4× Single Value |
-| **Row 2** | Top Requested URIs · Top Users by IP Address | 2× Bar Chart |
+| **Row 2** | Top Requested URIs · Top Client IP Addresses | 2× Bar Chart |
 | **Row 3** | Web Traffic by Client IP Addresses | Choropleth Map (full width) |
 
 ---
@@ -409,7 +411,7 @@ After completing Task 3, your dashboard should have Row 3 with a full-width Chor
 Below is the full dashboard XML you can import directly into Splunk:
 
 ```xml
-<form>
+<form version="1.1" theme="dark">
   <label>Web Traffic Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — Apache Web Traffic Monitoring &amp; Analysis</description>
 
@@ -418,7 +420,7 @@ Below is the full dashboard XML you can import directly into Splunk:
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -430,7 +432,7 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Total Web Requests</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | stats count AS "Total Web Requests"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -442,7 +444,7 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Successful Responses</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET status=200
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json" status&gt;=200 status&lt;300
 | stats count AS "Successful Responses"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -454,7 +456,7 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Client Errors</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status&gt;=400 AND status&lt;500
 | stats count AS "Client Errors"</query>
           <earliest>$time_range.earliest$</earliest>
@@ -467,7 +469,7 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Server Errors (5xx)</title>
       <single>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
 | where status&gt;=500
 | stats count AS "Server Errors"</query>
           <earliest>$time_range.earliest$</earliest>
@@ -483,8 +485,8 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Top Requested URIs</title>
       <chart>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS "Hits" by uri</query>
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS "Hits" by uri | sort 10 - Hits</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -493,11 +495,11 @@ Below is the full dashboard XML you can import directly into Splunk:
     </panel>
 
     <panel>
-      <title>Top Users by IP Address</title>
+      <title>Top Client IP Addresses</title>
       <chart>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json"
-| stats count AS IP by ip</query>
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json"
+| stats count AS Hits by ip | sort 10 - Hits</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -512,7 +514,7 @@ Below is the full dashboard XML you can import directly into Splunk:
       <title>Web Traffic by Client IP Addresses</title>
       <map>
         <search>
-          <query>source="apache_mixed_access_full (1).json" host="webserver" sourcetype="_json" method=GET
+          <query>source="apache_logs.json" host="webserver" sourcetype="_json" method=GET
 | table ip
 | iplocation ip
 | stats count by Country

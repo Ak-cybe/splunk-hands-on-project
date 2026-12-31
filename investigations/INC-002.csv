@@ -1,0 +1,6 @@
+utc,feed,record,activity,user,asset
+2026-10-14T09:00:23.000Z,m365,M365-01456,MessageDelivered,n.shah,FIN-05
+2026-10-14T09:01:29.000Z,m365,M365-01468,LinkClicked,n.shah,FIN-05
+2026-10-14T09:01:34.000Z,sysmon,SYSMON-01456,process_start,n.shah,FIN-05
+2026-10-14T09:01:36.000Z,powershell,POWERSHELL-01459,script_block,n.shah,FIN-05
+2026-10-14T09:02:52.000Z,m365,M365-01491,InboxRuleCreated,n.shah,FIN-05

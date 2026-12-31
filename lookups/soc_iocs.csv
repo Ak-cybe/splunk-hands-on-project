@@ -1,0 +1,5 @@
+indicator,context,confidence
+invoice.example,Simulated invoice lure,medium
+203.0.113.222,Lab resolver and TLS peer,medium
+drop.example,Unapproved file exchange,high
+198.51.100.224,Audit interruption case,medium

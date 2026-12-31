@@ -1,0 +1,5 @@
+utc,feed,record,activity,user,asset
+2026-10-14T22:00:17.000Z,ad,AD-09832,admin_added,adm.ops,DC01
+2026-10-14T22:00:45.000Z,sysmon,SYSMON-09838,file_create,adm.ops,DC01
+2026-10-14T22:01:28.000Z,powershell,POWERSHELL-09842,scheduled_task,adm.ops,DC01
+2026-10-14T22:02:04.000Z,ad,AD-09836,audit_cleared,adm.ops,DC01

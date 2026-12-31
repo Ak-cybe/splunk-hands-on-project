@@ -1,0 +1,8 @@
+asset,tier,owner
+DC01,critical,Identity
+AWS-PROD,critical,Cloud
+FS02,high,Storage
+FIN-05,high,Finance
+HR-10,high,HR
+WEB01,high,Platform
+RDS01,high,IT

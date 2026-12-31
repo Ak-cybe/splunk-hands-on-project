@@ -9,6 +9,10 @@
         <latest>now</latest>
       </default>
     </input>
+    <input type="text" token="focus">
+      <label>Computer</label>
+      <default>*</default>
+    </input>
   </fieldset>
 
   <!-- Row 1 -->
@@ -17,7 +21,7 @@
       <title>Total Security Events</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json"
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$
 | stats count AS "Total Security Events"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -34,7 +38,7 @@
       <title>Successful Logons</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4624
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4624
 | stats count AS "Successful Logons"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -51,7 +55,7 @@
       <title>Failed Logons</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4625
 | stats count AS "Failed Logons"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -68,7 +72,7 @@
       <title>Account Lockouts</title>
       <single>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4740
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4740
 | stats count AS "Account Lockouts"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -89,7 +93,7 @@
       <title>Security Events by ID</title>
       <chart>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json"
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$
 | stats count by EventID
 | sort - count</query>
           <earliest>$time_range.earliest$</earliest>
@@ -105,7 +109,7 @@
       <title>Top Accounts by Failed Logons</title>
       <chart>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4625
 | stats count by TargetUserName
 | sort 8 - count TargetUserName</query>
           <earliest>$time_range.earliest$</earliest>
@@ -125,7 +129,7 @@
       <title>Repeated Failures • 8+ in 5 Minutes</title>
       <table>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4625
 | bin _time span=5m
 | stats count AS failures by _time src_ip TargetUserName Computer
 | where failures&gt;=8
@@ -142,7 +146,7 @@
       <title>Local Administrators • New Members</title>
       <table>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4732 TargetSid="S-1-5-32-544"
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4732 TargetSid="S-1-5-32-544"
 | table _time Computer SubjectUserName MemberName TargetUserName EventRecordID
 | sort - _time</query>
           <earliest>$time_range.earliest$</earliest>
@@ -161,7 +165,7 @@
       <title>Failed Remote Logons by VPN Country</title>
       <map>
         <search>
-          <query>index=main sourcetype="_json" source="*windows_logs.json" EventID=4625 src_country!="Internal"
+          <query>index=main sourcetype="_json" source="*windows_logs.json" Computer=$focus|s$ EventID=4625 src_country!="Internal"
 | stats count by src_country
 | geom geo_countries featureIdField="src_country"</query>
           <earliest>$time_range.earliest$</earliest>

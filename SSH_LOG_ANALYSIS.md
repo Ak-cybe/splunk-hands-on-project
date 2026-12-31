@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/ssh_dashboard.xml) with **All time**. The original preview illustrates the earlier release.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,19,24,30&height=180&section=header&text=SSH%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=SSH%20%7C%20Brute%20Force%20%7C%20Geo-Location&descSize=14&descAlignY=55&descColor=00F5FF" width="100%" />
 
 <div align="center">
@@ -14,7 +16,7 @@
 
 > **Project Type:** SOC Analyst Lab — SIEM Dashboard Building  
 > **Platform:** Splunk Enterprise / Splunk Cloud  
-> **Data Sources:** `ssh_logs.json`, `ssh_logs_new.json`, `auth` (syslog)  
+> **Data Sources:** `ssh_logs_new.json`<br>
 > **Skill Level:** Beginner → Intermediate
 
 ## 📸 Completed Dashboard
@@ -43,32 +45,26 @@
 | Requirement            | Details                                                                 |
 | ---------------------- | ----------------------------------------------------------------------- |
 | **Splunk Instance**    | Splunk Enterprise (local) or Splunk Cloud (free trial works)            |
-| **Data Files**         | `ssh_logs.json` → host `LinuxServer` · `ssh_logs_new.json` → host `LinuxNew` |
-| **Index**              | Default (`main`) + `auth` index for syslog-based SSH data              |
+| **Data Files**         | `ssh_logs_new.json` → host `LinuxNew` |
+| **Index**              | Default (`main`)              |
 | **Sourcetype**         | `_json` for JSON logs                                                   |
 | **Geo Lookup**         | `iplocation` command + built-in `geo_countries` lookup (ships with Splunk) |
 
 ### Data Ingestion Checklist
 
-1. **Upload `ssh_logs.json`**
-   - Settings → Add Data → Upload → select `ssh_logs.json`
-   - Set **Host** = `LinuxServer`, **Sourcetype** = `_json`
-   - Review & Submit
+1. Upload `data/ssh_logs_new.json` once. Set host `LinuxNew`, sourcetype `_json` and index `main`.
+2. Choose **All time** and verify 1,200 events.
 
-2. **Upload `ssh_logs_new.json`**
-   - Same flow. Set **Host** = `LinuxNew`, **Sourcetype** = `_json`
-
-3. **Verify ingestion** — run a quick search:
-   ```spl
-   source="ssh_logs.json" OR source="ssh_logs_new.json" | head 10
-   ```
+```spl
+source="ssh_logs_new.json" host="LinuxNew" | stats count
+```
 
 ### Create the Dashboard
 
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **SSH Log Analysis Dashboard**
-3. Select **Dashboard Studio** (or Classic depending on your Splunk version)
-4. Choose **Absolute** layout (recommended for multi-panel dashboards)
+3. Select **Classic Dashboard (Simple XML)**.
+4. Use the Classic row layout.
 5. Click **Create**
 
 > 💡 This guide uses **Classic Dashboard (Simple XML)** editor steps. If you're on Dashboard Studio, the UI will differ slightly but the SPL queries remain identical.
@@ -90,7 +86,7 @@
 | 3 | Click the **✏️ pencil icon** on the newly added time picker |
 | 4 | Set **Label** → `Time Range` |
 | 5 | Set **Token** → `time_range` |
-| 6 | *(Optional)* Set a **Default** value — e.g. `Last 24 hours` |
+| 6 | *(Optional)* Set a **Default** value — e.g. `All time` |
 | 7 | Click **Apply** |
 
 #### 2. Add Submit Button
@@ -108,7 +104,7 @@
 <input type="time" token="time_range">
   <label>Time Range</label>
   <default>
-    <earliest>-24h@h</earliest>
+    <earliest>0</earliest>
     <latest>now</latest>
   </default>
 </input>
@@ -143,12 +139,12 @@
 **SPL Query:**
 
 ```spl
-source="ssh_logs.json" host="LinuxServer" sourcetype="_json"
+source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json"
 | stats count AS "Total SSH Events"
 ```
 
 **What this does:**  
-Counts every event from the `ssh_logs.json` source on the `LinuxServer` host — a baseline metric showing total SSH log volume in the selected time window.
+Counts every event from the `ssh_logs_new.json` source on the `LinuxNew` host — a baseline metric showing total SSH log volume in the selected time window.
 
 ---
 
@@ -171,7 +167,7 @@ Counts every event from the `ssh_logs.json` source on the `LinuxServer` host —
 **SPL Query:**
 
 ```spl
-source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Successful SSH Login"
+source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Successful SSH Login"
 | stats count AS "Successful Logins"
 ```
 
@@ -199,7 +195,7 @@ Filters for events where `event_type` equals `Successful SSH Login` and returns 
 **SPL Query:**
 
 ```spl
-source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Failed SSH Login"
+source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Failed SSH Login"
 | stats count AS "Failed Login"
 ```
 
@@ -210,33 +206,31 @@ Isolates failed SSH login events — a high count here is your first indicator o
 
 ---
 
-### Panel 1.4 — Invalid User Attempts
+### Panel 1.4 — Unauthenticated Connections
 
 | Setting          | Value                          |
 | ---------------- | ------------------------------ |
 | **Panel Type**   | Single Value                   |
 | **Time Picker**  | Shared Time Picker `time_range` |
-| **Content Title**| Invalid User Attempts          |
+| **Content Title**| Unauthenticated Connections          |
 
 **Steps:**
 
 1. Click **`+ Add Panel`**
 2. Under **New**, choose **Single Value**
 3. Set **Time Range** → Use Shared Time Picker (`time_range`)
-4. Set **Content Title** → `Invalid User Attempts`
+4. Set **Content Title** → `Unauthenticated Connections`
 5. Paste the search string below and click **Apply**
 
 **SPL Query:**
 
 ```spl
-index=auth "sshd" "invalid user"
-| stats count AS "Invalid User Attempts"
+source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Connection Without Authentication"
+| stats count AS "Unauthenticated Connections"
 ```
 
 **What this does:**  
-Searches the `auth` index (syslog data) for SSH daemon entries containing "invalid user" — these are connections attempted with usernames that don't exist on the system. High counts indicate automated scanning/dictionary attacks.
-
-> ⚠️ **Note:** This panel uses a different data source (`index=auth` / syslog) than the JSON-based panels above. Make sure your syslog data is being ingested into the `auth` index.
+Counts connections without authentication. This sample does not establish whether a username was invalid.
 
 ---
 
@@ -387,7 +381,7 @@ Creates a world heatmap where countries are shaded by brute-force attack volume.
 | Row | Panels | Visualization Type |
 |-----|--------|--------------------|
 | **Input Bar** | Time Range + Submit | Input controls |
-| **Row 1** | Total SSH Events · Successful Logins · Failed Logins · Invalid User Attempts | 4× Single Value |
+| **Row 1** | Total SSH Events · Successful Logins · Failed Logins · Unauthenticated Connections | 4× Single Value |
 | **Row 2** | Failed Logins by Username · Possible Brute Force by IP | Bar Chart + Statistics Table |
 | **Row 3** | Brute Force Geo-Location Map | Choropleth Map (full width) |
 
@@ -398,7 +392,7 @@ Creates a world heatmap where countries are shaded by brute-force attack volume.
 Below is the full dashboard XML you can import directly into Splunk if you prefer to skip the UI-based setup:
 
 ```xml
-<form>
+<form version="1.1" theme="dark">
   <label>SSH Log Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — SSH Authentication Monitoring &amp; Brute Force Detection</description>
 
@@ -407,7 +401,7 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -419,7 +413,7 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
       <title>Total SSH Events</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json"
 | stats count AS "Total SSH Events"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -431,7 +425,7 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
       <title>Successful Logins</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Successful SSH Login"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Successful SSH Login"
 | stats count AS "Successful Logins"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -443,7 +437,7 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
       <title>Failed Logins</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Failed SSH Login"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Failed SSH Login"
 | stats count AS "Failed Login"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -452,11 +446,11 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
     </panel>
 
     <panel>
-      <title>Invalid User Attempts</title>
+      <title>Unauthenticated Connections</title>
       <single>
         <search>
-          <query>index=auth "sshd" "invalid user"
-| stats count AS "Invalid User Attempts"</query>
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Connection Without Authentication"
+| stats count AS "Unauthenticated Connections"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>
@@ -534,7 +528,7 @@ Below is the full dashboard XML you can import directly into Splunk if you prefe
 | **SPL Fundamentals** | `stats count`, `top`, `table`, `iplocation`, `geom` |
 | **Threat Detection** | Identifying brute-force patterns via failed login spikes |
 | **Geo-Intelligence** | Mapping attack origins to countries for geo-blocking decisions |
-| **Data Correlation** | Using multiple data sources (JSON logs + syslog) in one dashboard |
+| **Data Correlation** | Comparing connection and authentication outcomes |
 
 ---
 
@@ -546,7 +540,6 @@ splunk-soc-project/
 ├── screenshots/
 │   └── dashboard-complete.png         ← Final dashboard screenshot
 ├── data/                              ← Sample data files (if shareable)
-│   ├── ssh_logs.json
 │   └── ssh_logs_new.json
 └── xml/
     └── ssh_dashboard.xml              ← Importable Splunk XML

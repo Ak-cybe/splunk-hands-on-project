@@ -1,4 +1,4 @@
-<form>
+<form version="1.1" theme="dark">
   <label>SSH Log Analysis Dashboard</label>
   <description>SOC Analyst Dashboard — SSH Authentication Monitoring &amp; Brute Force Detection</description>
 
@@ -7,7 +7,7 @@
     <input type="time" token="time_range">
       <label>Time Range</label>
       <default>
-        <earliest>-24h@h</earliest>
+        <earliest>0</earliest>
         <latest>now</latest>
       </default>
     </input>
@@ -19,7 +19,7 @@
       <title>Total SSH Events</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json"
 | stats count AS "Total SSH Events"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -31,7 +31,7 @@
       <title>Successful Logins</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Successful SSH Login"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Successful SSH Login"
 | stats count AS "Successful Logins"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -43,7 +43,7 @@
       <title>Failed Logins</title>
       <single>
         <search>
-          <query>source="ssh_logs.json" host="LinuxServer" sourcetype="_json" event_type="Failed SSH Login"
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Failed SSH Login"
 | stats count AS "Failed Login"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
@@ -52,11 +52,11 @@
     </panel>
 
     <panel>
-      <title>Invalid User Attempts</title>
+      <title>Unauthenticated Connections</title>
       <single>
         <search>
-          <query>index=auth "sshd" "invalid user"
-| stats count AS "Invalid User Attempts"</query>
+          <query>source="ssh_logs_new.json" host="LinuxNew" sourcetype="_json" event_type="Connection Without Authentication"
+| stats count AS "Unauthenticated Connections"</query>
           <earliest>$time_range.earliest$</earliest>
           <latest>$time_range.latest$</latest>
         </search>

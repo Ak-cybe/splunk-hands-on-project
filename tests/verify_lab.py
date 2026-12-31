@@ -30,7 +30,9 @@ def check_queries():
         searches = root.findall("./row/panel/*/search")
         assert len(searches) == 9
         for search in searches:
-            assert search.findtext("query") in read(guide)
+            query = search.findtext("query")
+            field = "Computer" if name == "windows" else "src_ip"
+            assert query.replace(f" {field}=$focus|s$", "") in read(guide)
             for bound in ("earliest", "latest"):
                 assert search.findtext(bound) == f"$time_range.{bound}$"
 

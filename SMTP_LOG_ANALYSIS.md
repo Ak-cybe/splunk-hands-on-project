@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/smtp_dashboard.xml) with **All time**. The original preview illustrates the earlier release. Review executable and JavaScript attachments. Validate the sender and attachment disposition.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,6,11,17,24&height=180&section=header&text=SMTP%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=SMTP%20%7C%20Phishing%20%7C%20Email%20Security&descSize=14&descAlignY=55&descColor=FF7043" width="100%" />
 
 <div align="center">
@@ -64,7 +66,7 @@
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **SMTP Log Analysis Dashboard**
 3. Select **Classic Dashboard** (Simple XML)
-4. Choose **Absolute** layout → Click **Create**
+4. Use the Classic row layout.
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -134,11 +136,11 @@ source="smtp_logs.json" host="MailServer" sourcetype="_json" tls_version="none"
 **SPL Query:**
 
 ```spl
-source="smtp_logs.json" host="MailServer" sourcetype="_json" classification="Suspicious"
+source="smtp_logs.json" host="MailServer" sourcetype="_json" (attachment_type=".exe" OR attachment_type=".js")
 | stats count AS "Suspicious Emails"
 ```
 
-**What this does:** Counts emails classified as suspicious — phishing sender domains, dangerous attachment types (`.exe`, `.js`), social engineering subjects (wire transfer requests, compromised account alerts).
+**What this does:** Review executable and JavaScript attachments. Validate the sender and attachment disposition.
 
 ---
 
@@ -209,7 +211,7 @@ source="smtp_logs.json" host="MailServer" sourcetype="_json" has_attachment="tru
 **SPL Query:**
 
 ```spl
-source="smtp_logs.json" host="MailServer" sourcetype="_json" classification="Suspicious"
+source="smtp_logs.json" host="MailServer" sourcetype="_json" (attachment_type=".exe" OR attachment_type=".js")
 | table ts, id.orig_h, mailfrom, rcptto, subject, attachment_type, tls_version
 | sort -ts
 ```

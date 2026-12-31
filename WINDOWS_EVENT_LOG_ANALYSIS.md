@@ -1,3 +1,5 @@
+> **Lab 2.0** · Continue with [the RDS01 investigation](incident-reports/INC-001.md) and [replay instructions](data/README.md).
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,8,14,20,26&height=180&section=header&text=Windows%20Event%20Log%20Dashboard&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Windows%20Security%20%7C%20Logons%20%7C%20Lockouts%20%7C%20Local%20Administrators&descSize=14&descAlignY=55&descColor=168CE0" width="100%" />
 
 <div align="center">

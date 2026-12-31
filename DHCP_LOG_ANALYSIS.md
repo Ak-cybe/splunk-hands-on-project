@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/dhcp_dashboard.xml) with **All time**. The original preview illustrates the earlier release. Review negative acknowledgements. Check stale leases before escalating.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,8,14,20,26&height=180&section=header&text=DHCP%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=DHCP%20%7C%20Rogue%20Device%20%7C%20Asset%20Discovery&descSize=14&descAlignY=55&descColor=AB47BC" width="100%" />
 
 <div align="center">
@@ -62,7 +64,7 @@
 
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **DHCP Log Analysis Dashboard**
-3. Select **Classic Dashboard** (Simple XML) → **Absolute** layout → **Create**
+3. Select **Classic Dashboard** (Simple XML) → **Create**
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -115,16 +117,16 @@ source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" msg_type="ACK"
 
 ---
 
-### Panel 1.4 — Suspicious Devices
+### Panel 1.4 — Negative Acknowledgements
 
 **SPL Query:**
 
 ```spl
-source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Suspicious"
-| stats count AS "Suspicious Devices"
+source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" msg_type=NAK
+| stats count AS "Negative Acknowledgements"
 ```
 
-**What this does:** Counts events from devices classified as suspicious — rogue devices, unknown hostnames, or devices with anomalous MAC address patterns.
+**What this does:** Review negative acknowledgements. Check stale leases before escalating.
 
 > ⚠️ **Security Implication:** Rogue DHCP devices can be:
 > - Unauthorized personal devices (BYOD policy violations)
@@ -135,7 +137,7 @@ source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Sus
 
 ### ✅ Task 1 Result
 
-| Total DHCP Events | Unique Devices | IP Assignments (ACK) | Suspicious Devices |
+| Total DHCP Events | Unique Devices | IP Assignments (ACK) | Negative Acknowledgements |
 |----|----|----|-----|
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
@@ -193,17 +195,17 @@ source="dhcp_logs.json" host="DHCPServer" sourcetype="_json"
 
 ---
 
-### Panel 3.1 — Suspicious / Rogue Device Activity (Statistics Table)
+### Panel 3.1 — DHCP NAK Activity (Statistics Table)
 
 **SPL Query:**
 
 ```spl
-source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Suspicious"
+source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" msg_type=NAK
 | table ts, mac_address, hostname, leased_ip, msg_type
 | sort -ts
 ```
 
-**What this does:** Creates an investigation-ready table of all suspicious DHCP activity — showing when a suspicious device requested an IP, its MAC address, hostname, assigned IP, and message type.
+**What this does:** Creates an investigation-ready table of negative acknowledgements — showing when a suspicious device requested an IP, its MAC address, hostname, assigned IP, and message type.
 
 > 🔍 **SOC Analyst Rogue Device Response:**
 > 1. Verify the MAC address against your network inventory / CMDB
@@ -227,7 +229,7 @@ source="dhcp_logs.json" host="DHCPServer" sourcetype="_json" classification="Sus
 | Row | Panels | Visualization Type |
 |-----|--------|-------------------|
 | **Input Bar** | Time Range + Submit | Input controls |
-| **Row 1** | Total Events · Unique Devices · IP Assignments · Suspicious Devices | 4× Single Value |
+| **Row 1** | Total Events · Unique Devices · IP Assignments · Negative Acknowledgements | 4× Single Value |
 | **Row 2** | Message Type Distribution · Top Devices | Pie Chart + Bar Chart |
 | **Row 3** | Rogue Device Activity | Statistics Table (full width) |
 

@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/guardduty_dashboard.xml) with **All time**. The original preview illustrates the earlier release.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,8,14,20,26&height=180&section=header&text=AWS%20GuardDuty%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=AWS%20%7C%20GuardDuty%20%7C%20MITRE%20ATT%2526CK%20%7C%20S3&descSize=14&descAlignY=55&descColor=FF9900" width="100%" />
 
 <div align="center">
@@ -161,7 +163,7 @@ AWS GuardDuty detects threats in your cloud environment ☁️ — unauthorized 
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **AWS GuardDuty Cloud Threat Dashboard**
 3. Select **Classic Dashboard** (Simple XML)
-4. Choose **Absolute** layout → Click **Create**
+4. Use the Classic row layout.
 5. Add **Time Range** input (token: `time_range`) + **Submit** button
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">

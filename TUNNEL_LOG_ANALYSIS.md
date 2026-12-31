@@ -1,3 +1,5 @@
+> **Lab 2.0** · Use [the current Classic XML](xml/tunnel_dashboard.xml) with **All time**. The original preview illustrates the earlier release. Inspect sessions longer than 25 seconds with over 400,000 originating bytes.
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=2,8,14,20,26&height=180&section=header&text=Tunnel%20Log%20Analysis&fontSize=32&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Tunnel%20%7C%20Covert%20Channel%20%7C%20GRE%20%7C%20Teredo&descSize=14&descAlignY=55&descColor=FFA726" width="100%" />
 
 <div align="center">
@@ -76,7 +78,7 @@ Network tunnels encapsulate one protocol inside another to transport data across
 
 1. Go to **Dashboards** → **Create New Dashboard**
 2. Name it **Tunnel Log Analysis Dashboard**
-3. Select **Classic Dashboard** (Simple XML) → **Absolute** layout → **Create**
+3. Select **Classic Dashboard** (Simple XML) → **Create**
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
@@ -134,11 +136,11 @@ source="tunnel_logs.json" host="TunnelSensor" sourcetype="_json" action="tunnel_
 **SPL Query:**
 
 ```spl
-source="tunnel_logs.json" host="TunnelSensor" sourcetype="_json" classification="Suspicious"
+source="tunnel_logs.json" host="TunnelSensor" sourcetype="_json" duration>25 orig_bytes>400000
 | stats count AS "Suspicious Tunnels"
 ```
 
-**What this does:** Counts tunnel events classified as suspicious — external IPs establishing new tunnels into internal infrastructure.
+**What this does:** Inspect sessions longer than 25 seconds with over 400,000 originating bytes.
 
 ---
 

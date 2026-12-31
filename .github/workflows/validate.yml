@@ -1,0 +1,25 @@
+name: Validate SOC lab
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify foundation cases
+        run: python tests/verify_lab.py
+      - name: Verify datasets, views, evidence, package and replay
+        run: python tests/verify_v2.py

@@ -1,0 +1,28 @@
+rule_id,sensor,title,technique,severity
+SYSMON-01,sysmon,Office child PowerShell,T1059.001,5
+SYSMON-02,sysmon,Task folder write,T1053.005,4
+SYSMON-03,sysmon,DNS from web worker,T1071.004,3
+AD-01,ad,Domain administrators addition,T1098,5
+AD-02,ad,Repeated lockouts,T1110,3
+AD-03,ad,Security audit cleared,T1685.005,5
+POWERSHELL-01,powershell,Unsigned script from Word,T1059.001,4
+POWERSHELL-02,powershell,Unsigned scheduled job,T1053.005,4
+POWERSHELL-03,powershell,Unsigned bulk file operation,T1059.001,4
+VPN-01,vpn,Remote login failure burst,T1110,3
+VPN-02,vpn,Impossible travel candidate,T1078,4
+VPN-03,vpn,Privileged off-hours session,T1133,4
+EDR-01,edr,Rapid file extension changes,T1486,5
+EDR-02,edr,Canary modified,T1486,5
+EDR-03,edr,Restore point removed,T1490,4
+M365-01,m365,Sender validation failed on linked mail,T1566.002,3
+M365-02,m365,Click on watchlisted domain,T1566.002,4
+M365-03,m365,External mailbox forwarding,T1114.003,5
+CLOUDTRAIL-01,cloudtrail,Console session without MFA,T1078.004,4
+CLOUDTRAIL-02,cloudtrail,Access key created,T1098.001,4
+CLOUDTRAIL-03,cloudtrail,Cloud audit trail stopped,T1685.002,5
+SURICATA-01,suricata,Many distinct TXT questions,T1071.004,4
+SURICATA-02,suricata,IDS event on alternate resolver,T1071.004,4
+SURICATA-03,suricata,TLS burst to monitored peer,T1071.001,3
+DLP-01,dlp,Large outbound web transfer,T1567.002,4
+DLP-02,dlp,Restricted USB copy,T1052.001,5
+DLP-03,dlp,Repeated restricted uploads,T1567.002,4
